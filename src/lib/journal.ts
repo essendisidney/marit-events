@@ -4,6 +4,26 @@ import { formatKES, formatUSD, packages } from "@/lib/packages";
 /** Prices in guides come from the packages list so they never disagree with /packages. */
 const safari = packages.find((p) => p.slug === "vows-and-safari")!;
 const destination = packages.find((p) => p.slug === "destination-wedding")!;
+const signature = packages.find((p) => p.slug === "signature-wedding")!;
+
+/**
+ * Illustrative split of a wedding budget, used to build the worked example in
+ * the cost guide. A planning rule of thumb, not market data.
+ */
+const budgetSplit: [string, number][] = [
+  ["Venue and catering", 40],
+  ["Décor, florals and lighting", 15],
+  ["Photography and video", 10],
+  ["Planning and coordination", 10],
+  ["Attire, hair and make-up", 8],
+  ["Music, MC and sound", 7],
+  ["Cake, stationery and favours", 5],
+  ["Transport and logistics", 5],
+];
+
+/** Round to the nearest $50 so the example reads like a real budget. */
+const share = (total: number, pct: number) =>
+  formatUSD(Math.round((total * pct) / 100 / 50) * 50);
 
 export type JournalPost = {
   slug: string;
@@ -20,6 +40,50 @@ export type JournalPost = {
 };
 
 export const journalPosts: JournalPost[] = [
+  {
+    slug: "kenya-wedding-cost-breakdown",
+    title: "How much does a wedding in Kenya cost? A clear breakdown",
+    excerpt:
+      "Where the money goes, what changes the total, what destination couples and their guests should budget for, and how to make every shilling count.",
+    category: "Weddings",
+    date: "2026-11-29",
+    updated: "2026-11-29",
+    readTime: "8 min",
+    image: images.weddingFormal,
+    content: [
+      "\"How much will it cost?\" is usually the first question couples ask, and the hardest to answer in one number. A garden wedding for sixty in Nairobi and a three-day celebration on the coast for a hundred and fifty are very different things. What we can do is show you how a budget is built, what moves it, and where Marit's own starting points sit.",
+      "## The short answer",
+      ...packages
+        .filter((p) => p.slug !== "corporate")
+        .map(
+          (p) =>
+            `${p.name}: from ${formatUSD(p.fromUSD)} (about ${formatKES(p.fromKES)}), ${p.guests.toLowerCase()}, ${p.where}.`
+        ),
+      "These are typical total celebration budgets — décor, vendors and orchestration together — not our fee alone. Every proposal is built around your guest list, date and venue, and you will always see clearly what is included.",
+      "## Where the money goes",
+      `As a planning rule of thumb, here is how a ${formatUSD(signature.fromUSD)} Nairobi wedding budget might divide. Your own split will differ — some couples spend more on food, others on florals or music — but it is a useful starting map.`,
+      ...budgetSplit.map(
+        ([item, pct]) => `${item} — about ${pct}%, roughly ${share(signature.fromUSD, pct)}.`
+      ),
+      "On top of this, keep a contingency of 5 to 10 percent for the things nobody plans for: extra guests, a weather back-up, a last-minute change of heart about the flowers.",
+      "## What changes the total most",
+      "Guest count. Nothing moves a budget like the number of people. Every guest adds a seat, a meal, drinks, a share of décor and often transport. Trimming a list by twenty people usually saves more than any other single decision.",
+      "Date and season. Peak months — July to October and December — bring the highest venue and accommodation rates. The green season from April to early June, and weekdays at any time of year, can be noticeably kinder to the budget.",
+      "Venue type. A hotel package that includes catering, furniture and staff can be simpler to budget than a garden or private estate, where tents, toilets, power and lighting may all need to be brought in.",
+      "Style. A relaxed garden lunch, a black-tie ballroom dinner and a multi-day destination celebration sit at very different points on the scale, even with the same guest list.",
+      "## If you are planning from abroad",
+      "Destination couples should think in two budgets: yours and your guests'. Your budget covers the celebration. Your guests usually pay their own flights and accommodation, so choose dates and venues with their costs in mind — a cheaper venue on dates when flights are expensive is not a saving for the people you love.",
+      "Extra costs to plan for include your own flights and stays, Kenya's electronic travel authorisation for each traveller, documents for a legal ceremony if you are marrying in Kenya, and, for safari celebrations, daily park or conservancy fees for every guest. Our guides to legal marriage in Kenya, guest travel and safari weddings go into each of these.",
+      "Many diaspora couples hold a traditional ceremony and a white wedding on the same trip. That saves a long-haul flight for everyone, but budget for two events: traditional ceremonies are often larger, with catering, tents and transport for extended family.",
+      "## Paying in shillings or dollars",
+      "Many Kenyan suppliers quote in shillings, while hotels, lodges and international guests often think in dollars. Agree early which currency each part of your budget is held in. If you are paying from abroad, exchange rates can move between deposit and final payment, so leave a little room for that.",
+      "## How to make every shilling count",
+      "Decide your three non-negotiables first — perhaps the food, the photographer and the setting — and spend there. Choose flowers that are in season locally; Kenya grows some of the world's finest roses. Use the venue's natural beauty instead of covering it. Combine moments: a ceremony and reception in one place saves on transport and set-up. And bring in a planner early, when good advice saves the most money.",
+      "## How Marit helps",
+      "We start with your budget range, not a package. Tell us the number you are comfortable with, your guest count and the feeling you want, and we will show you what is possible, where your money creates the most impact, and what we would recommend leaving out. If you only need advice, our consultation starts from KES 5,000.",
+      "Every celebration is different, and supplier prices change. Use this guide as a map, and let us build your real numbers with you.",
+    ],
+  },
   {
     slug: "maasai-mara-safari-wedding-guide",
     title: "A safari wedding in the Maasai Mara: what's possible and what it costs",
