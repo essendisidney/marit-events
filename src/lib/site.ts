@@ -529,6 +529,7 @@ function enquiryTypeForJournalPath(
     "diani-vs-zanzibar-vs-mauritius-beach-wedding": "Destination Event",
     "kenya-wedding-guest-travel-guide": "Destination Event",
     "maasai-mara-safari-wedding-guide": "Destination Event",
+    "kenya-wedding-cost-breakdown": "Wedding",
     "planning-a-kenyan-traditional-ceremony-from-abroad": "Wedding",
     "nairobi-wedding-venues": "Wedding",
     "luxury-wedding-planners-kenya": "Wedding",

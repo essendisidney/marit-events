@@ -155,7 +155,7 @@ best performer by cost per enquiry.
 
 Each new guide goes in `src/lib/journal.ts` (use `"## "` for section headings).
 
-1. Kenya wedding cost breakdown (USD) — once real price data is confirmed
+1. ~~Kenya wedding cost breakdown~~ — published (`/journal/kenya-wedding-cost-breakdown`); its prices read from `src/lib/packages.ts`
 2. ~~Best time of year for a Kenya wedding~~ — published (`/journal/best-time-of-year-for-a-kenya-wedding`)
 3. ~~Diani vs Zanzibar vs Mauritius for a beach wedding~~ — published (`/journal/diani-vs-zanzibar-vs-mauritius-beach-wedding`)
 4. ~~A Kenyan traditional ceremony (ruracio / koito / ngurario) for diaspora couples~~ — published (`/journal/planning-a-kenyan-traditional-ceremony-from-abroad`); ask Rose / a family elder to review
